@@ -1,0 +1,10 @@
+@use '../abstracts/index' as *;
+
+#app {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: min(100%, 90rem);
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: $soft-grey;
+}

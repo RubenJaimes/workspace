@@ -1,0 +1,88 @@
+@use '../abstracts/index' as *;
+
+.welcome {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 2rem;
+    height: calc(100dvh - 4.5rem);
+    padding: calc(0.5rem + 0.5625vw);
+}
+
+.presentation {
+    @include flexbox(column, flex-start, flex-start, 1.5rem);
+    color: $text-white;
+
+    &__headline {
+        font-size: 3.25rem;
+        margin-block-start: 4.5rem;
+    }
+
+    // &__subtitle {
+    //     font-weight: 300;
+    // }
+
+    &__contact {
+        @include flexbox(column, flex-start, stretch, 1rem);
+        width: 100%;
+
+        &-title {
+            font-size: 1rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: $medium-grey;
+        }
+
+        &-list {
+            @include flexbox(row, flex-start, center, 1rem);
+        }
+
+        &-item {
+            color: $soft-grey;
+            text-transform: uppercase;
+            border-block-end: 0.0625rem solid $soft-grey;
+        }
+    }
+
+    &__description {
+        max-width: 40ch;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: $soft-grey;
+    }
+}
+
+.social {
+    @include flexbox(row, center, center, 1.5rem);
+    color: $soft-grey;
+
+    &__icon {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+}
+
+.welcome__hero  {
+    width: 100%;
+    height: 100%;
+    background-image: url('/assets/img/hero.avif');
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.5rem;
+}
+
+
+@media screen and (min-width: 48rem) {
+    .welcome {
+        justify-content: center;
+        align-items: center;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .presentation {
+        &__headline {
+            margin-block-start: 0;
+        }
+    }
+}

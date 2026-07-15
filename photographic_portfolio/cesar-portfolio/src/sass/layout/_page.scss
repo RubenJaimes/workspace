@@ -1,0 +1,6 @@
+@use '../abstracts/tokens.scss' as *;
+
+.page {
+    width: 100%;
+    background-color: $black;
+}
